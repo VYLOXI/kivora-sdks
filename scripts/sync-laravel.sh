@@ -13,7 +13,7 @@ git clone -q https://github.com/VYLOXI/kivora-laravel.git "$work/repo" 2>/dev/nu
 }
 cd "$work/repo"
 git config core.autocrlf false
-git rm -rq --ignore-unmatch . >/dev/null
+find . -mindepth 1 -maxdepth 1 ! -name .git -exec rm -rf {} +
 (cd "$root" && git ls-files -z laravel fixtures) | while IFS= read -r -d '' f; do
   dest="${f#laravel/}"
   mkdir -p "$(dirname "$dest")"
