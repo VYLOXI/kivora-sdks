@@ -12,6 +12,7 @@ git clone -q https://github.com/VYLOXI/kivora-laravel.git "$work/repo" 2>/dev/nu
   git -C "$work/repo" remote add origin https://github.com/VYLOXI/kivora-laravel.git
 }
 cd "$work/repo"
+git config core.autocrlf false
 git rm -rq --ignore-unmatch . >/dev/null
 (cd "$root" && git ls-files -z laravel fixtures) | while IFS= read -r -d '' f; do
   dest="${f#laravel/}"
