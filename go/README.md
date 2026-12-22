@@ -4,7 +4,7 @@ Go SDK for [Kivora](https://kivoraai.io), the OpenAI compatible model gateway wi
 Standard library only, Go 1.21+, context aware.
 
 ```bash
-go get github.com/vyloxi/kivora-go
+go get github.com/vyloxi/kivora-sdks/go
 export KIVORA_API_KEY="kiv_live_..."   # optional: KIVORA_BASE_URL (default https://kivoraai.io/v1)
 ```
 
@@ -18,7 +18,7 @@ import (
 	"fmt"
 	"log"
 
-	kivora "github.com/vyloxi/kivora-go"
+	kivora "github.com/vyloxi/kivora-sdks/go"
 )
 
 func main() {
@@ -134,5 +134,5 @@ go test ./... && go vet ./... && gofmt -l .
 
 Tests replay `../fixtures` through `httptest`. MIT licensed.
 
-Module path note: this module is `github.com/vyloxi/kivora-go`. To publish it, put the contents of this folder
-in a public repository with that path (or change the `module` line and the imports to your own path) and tag `v0.1.0`.
+Module path note: this module is `github.com/vyloxi/kivora-sdks/go`. To publish it, put the contents of this folder
+in a public repository with that path (or change the `module` line and the imports to your own path) and tag `go/v0.1.0` (the module lives in the `go` subfolder of the monorepo).

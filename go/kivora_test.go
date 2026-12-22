@@ -15,7 +15,7 @@ import (
 	"testing"
 	"time"
 
-	kivora "github.com/vyloxi/kivora-go"
+	kivora "github.com/vyloxi/kivora-sdks/go"
 )
 
 type scripted struct {

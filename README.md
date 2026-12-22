@@ -8,7 +8,7 @@ prepaid wallet. Base URL `https://kivoraai.io/v1`, keys look like `kiv_live_...`
 | Python | [`python`](python) | `kivora` | `pip install kivora` | 3.9+, sync and async, `httpx` only |
 | TypeScript / JavaScript | [`javascript`](javascript) | `kivora` | `npm install kivora` | Node 18+, Deno, Bun, browsers, ESM and CJS, no dependencies |
 | Rust | [`rust`](rust) | `kivora` | `cargo add kivora` | async, `reqwest` + `serde` |
-| Go | [`go`](go) | `github.com/vyloxi/kivora-go` | `go get github.com/vyloxi/kivora-go` | Go 1.21+, standard library only |
+| Go | [`go`](go) | `github.com/vyloxi/kivora-sdks/go` | `go get github.com/vyloxi/kivora-sdks/go` | Go 1.21+, standard library only |
 | Laravel | [`laravel`](laravel) | `kivora/laravel` | `composer require kivora/laravel` | PHP 8.1+, Laravel 10 to 12, facade, queue job, `Kivora::fake()` |
 
 Package names are proposals and nothing has been published. See [`PUBLISHING.md`](PUBLISHING.md).

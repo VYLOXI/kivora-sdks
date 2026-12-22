@@ -1,3 +1,3 @@
-module github.com/vyloxi/kivora-go
+module github.com/vyloxi/kivora-sdks/go
 
 go 1.21

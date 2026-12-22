@@ -6,7 +6,7 @@ import (
 	"fmt"
 	"log"
 
-	kivora "github.com/vyloxi/kivora-go"
+	kivora "github.com/vyloxi/kivora-sdks/go"
 )
 
 func main() {
