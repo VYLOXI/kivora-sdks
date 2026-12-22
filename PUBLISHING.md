@@ -4,7 +4,7 @@
 
 | SDK | Where | Status |
 | --- | --- | --- |
-| Go | `github.com/vyloxi/kivora-sdks/go`, tag `go/v0.1.0` | Released. `gofmt`, `go vet` and 15 tests pass on Go 1.23. pkg.go.dev indexes it on the first `go get`. |
+| Go | `github.com/vyloxi/kivora-sdks/go`, tag `go/v0.1.0` | Released and on proxy.golang.org. `gofmt`, `go vet` and 15 tests pass on Go 1.23. |
 | Laravel | [VYLOXI/kivora-laravel](https://github.com/VYLOXI/kivora-laravel), tag `v0.1.0` | Tagged. Waiting for the Packagist submission (needs a Packagist login). |
 | Python | PyPI `kivora` | Built and checked (`twine check` passes). Waiting for a PyPI account and token. |
 | JavaScript | npm `kivora` | Built (`npm pack` OK). Waiting for an npm account. |
@@ -26,7 +26,8 @@ Only the owner can create these: each needs a password, an email code or a 2FA c
 
 ## Commands
 
-Run from the repo root. Each command asks for its secret at a prompt, so no token is written to a file.
+Easiest: `powershell -ExecutionPolicy Bypass -File scripts\publish-registries.ps1` runs the three uploads below and
+asks for each secret at a prompt. Or run them by hand from the repo root:
 
 ```bash
 # Python
