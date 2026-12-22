@@ -23,7 +23,9 @@ abstract class TestCase extends Orchestra
     /** Raw text of a shared fixture. */
     protected function fixture(string $name): string
     {
-        return file_get_contents(__DIR__.'/../../fixtures/'.$name);
+        $standalone = __DIR__.'/../fixtures/'.$name;
+
+        return file_get_contents(is_file($standalone) ? $standalone : __DIR__.'/../../fixtures/'.$name);
     }
 
     /**
