@@ -1,0 +1,9 @@
+node_modules/
+.venv/
+target/
+vendor/
+dist/
+__pycache__/
+*.egg-info/
+.phpunit.cache/
+.DS_Store

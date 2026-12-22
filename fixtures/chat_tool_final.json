@@ -1,0 +1,1 @@
+{"id":"kivora-req_t2","object":"chat.completion","created":1766000002,"model":"deepseek-v3","choices":[{"index":0,"message":{"role":"assistant","content":"It is 29 C and cloudy in Douala."},"finish_reason":"stop"}],"usage":{"prompt_tokens":70,"completion_tokens":11,"total_tokens":81},"kivora":{"request_id":"req_t2","charge_usd":"0.000050","latency_ms":500}}

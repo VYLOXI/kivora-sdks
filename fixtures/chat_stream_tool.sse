@@ -1,0 +1,12 @@
+data: {"id":"kivora-req_s2","object":"chat.completion.chunk","model":"deepseek-v3","choices":[{"index":0,"delta":{"role":"assistant","tool_calls":[{"index":0,"id":"call_9","type":"function","function":{"name":"get_weather","arguments":""}}]},"finish_reason":null}]}
+
+data: {"id":"kivora-req_s2","object":"chat.completion.chunk","model":"deepseek-v3","choices":[{"index":0,"delta":{"tool_calls":[{"index":0,"function":{"arguments":"{\"city\":"}}]},"finish_reason":null}]}
+
+data: {"id":"kivora-req_s2","object":"chat.completion.chunk","model":"deepseek-v3","choices":[{"index":0,"delta":{"tool_calls":[{"index":0,"function":{"arguments":"\"Douala\"}"}}]},"finish_reason":null}]}
+
+data: {"id":"kivora-req_s2","object":"chat.completion.chunk","model":"deepseek-v3","choices":[{"index":0,"delta":[],"finish_reason":"tool_calls"}]}
+
+data: {"id":"kivora-req_s2","object":"chat.completion.chunk","model":"deepseek-v3","choices":[],"usage":{"prompt_tokens":8,"completion_tokens":6,"total_tokens":14},"kivora":{"request_id":"req_s2","charge_usd":"0.000020"}}
+
+data: [DONE]
+

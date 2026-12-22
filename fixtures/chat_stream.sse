@@ -1,0 +1,14 @@
+: keepalive
+
+data: {"id":"kivora-req_s1","object":"chat.completion.chunk","created":1766000004,"model":"gpt-oss-120b","choices":[{"index":0,"delta":{"role":"assistant","content":""},"finish_reason":null}]}
+
+data: {"id":"kivora-req_s1","object":"chat.completion.chunk","created":1766000004,"model":"gpt-oss-120b","choices":[{"index":0,"delta":{"content":"Hel"},"finish_reason":null}]}
+
+data: {"id":"kivora-req_s1","object":"chat.completion.chunk","created":1766000004,"model":"gpt-oss-120b","choices":[{"index":0,"delta":{"content":"lo"},"finish_reason":null}]}
+
+data: {"id":"kivora-req_s1","object":"chat.completion.chunk","created":1766000004,"model":"gpt-oss-120b","choices":[{"index":0,"delta":[],"finish_reason":"stop"}]}
+
+data: {"id":"kivora-req_s1","object":"chat.completion.chunk","created":1766000004,"model":"gpt-oss-120b","choices":[],"usage":{"prompt_tokens":5,"completion_tokens":2,"total_tokens":7},"kivora":{"request_id":"req_s1","charge_usd":"0.000012","latency_ms":300}}
+
+data: [DONE]
+

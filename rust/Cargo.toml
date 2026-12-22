@@ -1,0 +1,23 @@
+[package]
+name = "kivora"
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.75"
+description = "Rust SDK for the Kivora model gateway (OpenAI compatible, prepaid wallet)."
+license = "MIT"
+readme = "README.md"
+homepage = "https://kivoraai.io"
+keywords = ["kivora", "llm", "ai", "sdk", "gateway"]
+categories = ["api-bindings"]
+exclude = ["rustfmt.toml", "tests/"]
+
+[dependencies]
+reqwest = { version = "0.12", default-features = false, features = ["json", "rustls-tls", "stream"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+futures-util = { version = "0.3", default-features = false }
+tokio = { version = "1", features = ["time"] }
+rand = "0.8"
+
+[dev-dependencies]
+tokio = { version = "1", features = ["macros", "rt-multi-thread", "net", "io-util", "time", "sync"] }

@@ -1,0 +1,1 @@
+{"object":"usage","period_days":30,"requests":1840,"input_tokens":912340,"output_tokens":301220,"charged_usd":4.27,"wallet":{"available_usd":18.5,"reserved_usd":0.02},"by_model":[{"model":"deepseek-v3","requests":1200,"charge_micro":3100000}]}
