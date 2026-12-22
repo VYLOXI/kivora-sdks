@@ -46,8 +46,8 @@ func (c *ChatChunk) Text() string {
 }
 
 type rawChunk struct {
-	ID    string `json:"id"`
-	Model string `json:"model"`
+	ID      string `json:"id"`
+	Model   string `json:"model"`
 	Choices []struct {
 		Index        int             `json:"index"`
 		Delta        json.RawMessage `json:"delta"`
@@ -59,11 +59,11 @@ type rawChunk struct {
 }
 
 type rawDelta struct {
-	Role    string  `json:"role"`
-	Content *string `json:"content"`
+	Role      string  `json:"role"`
+	Content   *string `json:"content"`
 	ToolCalls []struct {
-		Index *int   `json:"index"`
-		ID    string `json:"id"`
+		Index    *int   `json:"index"`
+		ID       string `json:"id"`
 		Function struct {
 			Name      string `json:"name"`
 			Arguments string `json:"arguments"`

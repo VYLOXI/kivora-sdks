@@ -1,36 +1,56 @@
-# Publishing checklist (nothing has been published)
+# Releasing the Kivora SDKs
 
-Checked on 2026-12-22 without logging in: every proposed name returned "not found" on its registry.
-Names can be taken at any moment, so check again before the first upload.
+## Release status of 0.1.0
 
-| Registry | Proposed name | Lookup result | Account / token you create |
-| --- | --- | --- | --- |
-| PyPI | `kivora` | free | pypi.org account with 2FA, then an API token scoped to the project (`pypi-...`). First upload with a token for the whole account, then replace it with a project token. |
-| npm | `kivora` (fallback `@kivora/sdk`) | free | npmjs.com account with 2FA, then an automation or granular access token with publish rights. Scoped names need the `kivora` org (or your user scope). |
-| crates.io | `kivora` | free | Sign in with GitHub on crates.io, verify your email, create an API token with the `publish-new` scope. |
-| Go modules | `github.com/vyloxi/kivora-sdks/go` | not on the proxy yet | A public GitHub repository at that path (check that you own the `vyloxi` owner, or change the module path), push the `go` folder as the repo root, tag `v0.1.0`. No token needed; pkg.go.dev indexes on first fetch. |
-| Packagist | `kivora/laravel` | free | packagist.org account (GitHub login), a public GitHub repo with `laravel/` as the root, submit the repo URL, then add the GitHub webhook for auto updates. |
+| SDK | Where | Status |
+| --- | --- | --- |
+| Go | `github.com/vyloxi/kivora-sdks/go`, tag `go/v0.1.0` | Released. `gofmt`, `go vet` and 15 tests pass on Go 1.23. pkg.go.dev indexes it on the first `go get`. |
+| Laravel | [VYLOXI/kivora-laravel](https://github.com/VYLOXI/kivora-laravel), tag `v0.1.0` | Tagged. Waiting for the Packagist submission (needs a Packagist login). |
+| Python | PyPI `kivora` | Built and checked (`twine check` passes). Waiting for a PyPI account and token. |
+| JavaScript | npm `kivora` | Built (`npm pack` OK). Waiting for an npm account. |
+| Rust | crates.io `kivora` | Packaged (`cargo package` OK). Waiting for a crates.io token. |
 
-## Commands (run by you, when ready)
+Names were checked on 2026-12-22 without logging in and were all free. Check again before the first upload.
+
+## Accounts and tokens
+
+Only the owner can create these: each needs a password, an email code or a 2FA code.
+
+| Registry | Account | Token |
+| --- | --- | --- |
+| PyPI | pypi.org account, email verified, 2FA on | Account settings, API tokens, scope "Entire account" for the first upload. Afterwards replace it with a token scoped to `kivora`, or set up Trusted Publishing for this repo. |
+| npm | npmjs.com account, email verified, 2FA on | None for a manual publish (`npm login` opens the browser, `npm publish` asks for the 2FA code). |
+| crates.io | Log in with GitHub, verify the email in Account Settings | API token with the `publish-new` and `publish-update` scopes. |
+| Packagist | Log in with GitHub | None. Submit `https://github.com/VYLOXI/kivora-laravel`, then enable the GitHub hook so new tags show up. |
+| Go | None | None. Public repo plus a `go/vX.Y.Z` tag. |
+
+## Commands
+
+Run from the repo root. Each command asks for its secret at a prompt, so no token is written to a file.
 
 ```bash
 # Python
-cd python && python -m pip install build twine && python -m build && twine upload dist/*
+cd python && python -m build && python -m twine upload dist/*      # user: __token__, password: the pypi- token
 # JavaScript
-cd javascript && npm install && npm run build && npm publish --access public
+cd javascript && npm login && npm run build && npm publish --access public
 # Rust
-cd rust && cargo publish
-# Go (after pushing the repo)
-git tag go/v0.1.0 && git push origin go/v0.1.0
-# Laravel (after pushing the repo)
-git tag v0.1.0 && git push origin v0.1.0   # Packagist reads the tag
+cd rust && cargo login && cargo publish                              # cargo login reads the token from the prompt
+# Laravel: copy laravel/ and fixtures/ into VYLOXI/kivora-laravel and tag it
+scripts/sync-laravel.sh v0.1.1
+# Go
+git tag go/v0.1.1 && git push origin go/v0.1.1
 ```
 
-## Before the first release
+## Next release
 
-- The monorepo tests read `../fixtures`. When you split an SDK into its own repository (Go and Laravel must be
-  split), copy `fixtures/` into it and change the path in the test helper, or keep the monorepo and use a git subtree.
-- Python, Rust and npm publish from a subfolder as is.
-- Go has not been compiled in the session that wrote it (no Go toolchain installed): run `gofmt -l .`, `go vet ./...`
-  and `go test ./...` first.
-- Rust: `cargo clippy` is not installed in the session that wrote it.
+1. Bump the version in `python/pyproject.toml`, `python/src/kivora/__init__.py`, `javascript/package.json`,
+   `javascript/src/client.ts` (`VERSION`), `rust/Cargo.toml` and `go/client.go` (`Version`), and add a CHANGELOG entry in each SDK.
+2. Run `scripts/test-all.sh`.
+3. Tag the monorepo `vX.Y.Z`, tag Go `go/vX.Y.Z`, run `scripts/sync-laravel.sh vX.Y.Z`, then publish the three
+   registries with the commands above.
+
+## Notes
+
+- The Laravel mirror is generated: change `laravel/` here, never the mirror.
+- Rust: `cargo clippy` has not been run (not installed on the release machine).
+- Deno and Bun have not been tested; the JavaScript SDK only uses `fetch`.

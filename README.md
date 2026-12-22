@@ -11,7 +11,9 @@ prepaid wallet. Base URL `https://kivoraai.io/v1`, keys look like `kiv_live_...`
 | Go | [`go`](go) | `github.com/vyloxi/kivora-sdks/go` | `go get github.com/vyloxi/kivora-sdks/go` | Go 1.21+, standard library only |
 | Laravel | [`laravel`](laravel) | `kivora/laravel` | `composer require kivora/laravel` | PHP 8.1+, Laravel 10 to 12, facade, queue job, `Kivora::fake()` |
 
-Package names are proposals and nothing has been published. See [`PUBLISHING.md`](PUBLISHING.md).
+Version 0.1.0. Go is released (tag `go/v0.1.0`). Laravel is mirrored to
+[VYLOXI/kivora-laravel](https://github.com/VYLOXI/kivora-laravel) for Packagist. The PyPI, npm and crates.io
+uploads are pending; see [`PUBLISHING.md`](PUBLISHING.md) for the release status and steps.
 
 ## One API, five languages
 

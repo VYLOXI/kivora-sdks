@@ -1,7 +1,14 @@
 {
     "name": "kivora/laravel",
     "description": "Laravel SDK for the Kivora model gateway: facade, config, queue jobs and a testing fake.",
-    "keywords": ["laravel", "kivora", "llm", "ai", "gateway", "sdk"],
+    "keywords": [
+        "laravel",
+        "kivora",
+        "llm",
+        "ai",
+        "gateway",
+        "sdk"
+    ],
     "license": "MIT",
     "homepage": "https://kivoraai.io",
     "require": {
@@ -17,22 +24,36 @@
         "phpunit/phpunit": "^10.5|^11.0"
     },
     "autoload": {
-        "psr-4": { "Kivora\\Laravel\\": "src/" }
+        "psr-4": {
+            "Kivora\\Laravel\\": "src/"
+        }
     },
     "autoload-dev": {
-        "psr-4": { "Kivora\\Laravel\\Tests\\": "tests/" }
+        "psr-4": {
+            "Kivora\\Laravel\\Tests\\": "tests/"
+        }
     },
     "extra": {
         "laravel": {
-            "providers": ["Kivora\\Laravel\\KivoraServiceProvider"],
-            "aliases": { "Kivora": "Kivora\\Laravel\\Facades\\Kivora" }
+            "providers": [
+                "Kivora\\Laravel\\KivoraServiceProvider"
+            ],
+            "aliases": {
+                "Kivora": "Kivora\\Laravel\\Facades\\Kivora"
+            }
         }
     },
     "scripts": {
         "test": "phpunit",
         "lint": "pint --test"
     },
-    "config": { "sort-packages": true },
+    "config": {
+        "sort-packages": true
+    },
     "minimum-stability": "stable",
-    "prefer-stable": true
+    "prefer-stable": true,
+    "support": {
+        "issues": "https://github.com/VYLOXI/kivora-sdks/issues",
+        "source": "https://github.com/VYLOXI/kivora-laravel"
+    }
 }

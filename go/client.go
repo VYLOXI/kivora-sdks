@@ -106,13 +106,17 @@ type requestConfig struct {
 }
 
 // WithIdempotencyKey makes a repeated request never execute or charge twice.
-func WithIdempotencyKey(k string) RequestOption { return func(r *requestConfig) { r.idempotencyKey = k } }
+func WithIdempotencyKey(k string) RequestOption {
+	return func(r *requestConfig) { r.idempotencyKey = k }
+}
 
 // WithRequestProject attributes this request to a project.
 func WithRequestProject(p string) RequestOption { return func(r *requestConfig) { r.project = p } }
 
 // WithRequestTimeout overrides the timeout for this call.
-func WithRequestTimeout(d time.Duration) RequestOption { return func(r *requestConfig) { r.timeout = d } }
+func WithRequestTimeout(d time.Duration) RequestOption {
+	return func(r *requestConfig) { r.timeout = d }
+}
 
 // WithRequestMaxRetries overrides the retry count for this call.
 func WithRequestMaxRetries(n int) RequestOption {

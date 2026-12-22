@@ -20,6 +20,8 @@ classifiers = [
 [project.urls]
 Homepage = "https://kivoraai.io"
 Documentation = "https://kivoraai.io/docs"
+Source = "https://github.com/VYLOXI/kivora-sdks/tree/master/python"
+Issues = "https://github.com/VYLOXI/kivora-sdks/issues"
 
 [project.optional-dependencies]
 dev = ["pytest>=8", "pytest-asyncio>=0.23", "ruff>=0.5", "mypy>=1.10"]
